@@ -1,5 +1,7 @@
 #include <iostream>
 
+// vr: c'est très bien
+
 struct Intstack{
     int size;
     int top;

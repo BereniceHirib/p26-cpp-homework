@@ -1,3 +1,5 @@
+// vr: c'est très bien, juste un potentiel problème - un cas pas testé -je mets des commentaires
+
 // On va utiliser votre IntStack pour évaluer une expression arithmétique écrite en notation polonaise inversée
 // voir https://fr.wikipedia.org/wiki/Notation_polonaise_inverse
 
@@ -76,6 +78,8 @@
 
 int main(int argc, char *argv[])
 {
+    // vr: testez si l'expression existe sinon vous faites st.pop() d'une pile vide
+
     // votre code avec votre IntStack
     int s = argc;
     Intstack st(s);
@@ -88,7 +92,7 @@ int main(int argc, char *argv[])
         }
         if ((j>0) and (argv[i][j]=='\0')){
             st.push(delta);
-        }
+        } // vr: pourquoi tester argv[i][j]=='\0' ?
 
         if (std::strcmp(argv[i], "!") == 0 ){// ou argv[i][0]=='!')
             int a = st.pop() ;
@@ -102,7 +106,7 @@ int main(int argc, char *argv[])
         else if (std::strcmp(argv[i], "-")==0){
             int a = st.pop() ;
             int b = st.pop() ;
-            st.push(b-a);
+            st.push(b-a); // vr: très bien b-a (b est bien le premier empilé)
         }
         else if (std::strcmp(argv[i], "x")==0){
             int a = st.pop() ;
@@ -113,11 +117,11 @@ int main(int argc, char *argv[])
             int a = st.pop() ;
             int b = st.pop() ;
             if (a==0){
-                std::cerr << "Divison par 0";
-                return -1;
+                std::cerr << "Divison par 0"; // vr: très bien le test et cerr 
+                return -1; // vr: très bien, on apprendra à lancer une exception
             }
-            st.push(b/a);
-        }
+            st.push(b/a); // vr: très bien b est le premier empilé
+        } 
     }
     //st.print();
     std::cout << "le résultat avec mon IntStack est " << st.pop() << std::endl;
