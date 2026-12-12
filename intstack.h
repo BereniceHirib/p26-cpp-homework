@@ -3,8 +3,6 @@
 <<<<<<< HEAD
 // vr: c'est très bien
 
-struct Intstack{
-=======
 class IntStack
 {
     friend void copine();
