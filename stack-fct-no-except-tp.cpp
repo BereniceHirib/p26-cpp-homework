@@ -98,34 +98,92 @@ int pop(int p[], int& t, int s) // (cette fonction dépile)
     }
 }
 
+int* create_stack(int n){
+    return new int[n];
+}
+
+void delete_stack(int* p){
+    delete []p;
+}
+
+struct Intstack{
+    int size;
+    int top;
+    int* stack;
+
+
+
+    Intstack(int s){
+        size = s;
+        top = 0 ;
+        stack = new int [size];
+    }
+    
+    ~ Intstack(){
+        delete [] stack;
+    }
+
+    void push(int e){
+        stack[top]=e;
+        top=top+1;
+    }
+
+    void print (){
+        std::cout << "[ ";
+        for (int i = 0 ; i < top ; i++){
+             std::cout << stack[i] << " ";
+         }
+        std::cout << "[" << std::endl;
+    }
+
+    bool is_empty(){
+        return top==0;
+    }
+
+    bool is__full(){
+        return top==size;
+    }
+
+    int pop(){
+        top=top-1;
+        return stack[top];
+    }
+    
+};
+
 int main()
 {
-
+    Intstack st(12);
+    std::cout << st.size << std::endl;
+    st.push(17);
+    st.print();
     // on définit ici les 3 variables qui constituent la pile
-    int size = 5;
-    int stack[size];
-    int top = 0;
+    // int size = 5;
+    // int stack = create_stack(size);
+    // int top = 0;
 
-    print(stack, top); // affiche [ [
-    push(stack, top, size, -17);
-    print(stack, top); // affiche [ -17 [
+    // print(stack, top); // affiche [ [
+    // push(stack, top, size, -17);
+    // print(stack, top); // affiche [ -17 [
 
-    // on affiche l'élément en haut de pile
-    std::cout << pop(stack, top, size) << std::endl; // affiche -17
+    // // on affiche l'élément en haut de pile
+    // std::cout << pop(stack, top, size) << std::endl; // affiche -17
 
-    push(stack, top, size, 28);
-    push(stack, top, size, 62);
+    // push(stack, top, size, 28);
+    // push(stack, top, size, 62);
 
-    print(stack, top); // affiche [ 28 62 [
+    // print(stack, top); // affiche [ 28 62 [
 
-    int e = pop(stack, top, size);
-    std::cout << e << std::endl; // affiche 62
+    // int e = pop(stack, top, size);
+    // std::cout << e << std::endl; // affiche 62
 
-    print(stack, top);                         // affiche [ 28 [
-    std::cout << pop(stack, top, size) << std::endl; // affiche 28
-    pop(stack, top, size);                           // affiche cannot pop, the stack is empty
-    // à partir d'ici la stack n'est plus correcte :
-    //    l'utilisateur croit avoir un élément à dépiler or il n'en a pas...
-    //    on verra les exceptions qui avertissent l'utilisateur d'un problème
+    // print(stack, top);                         // affiche [ 28 [
+    // std::cout << pop(stack, top, size) << std::endl; // affiche 28
+    // pop(stack, top, size);                           // affiche cannot pop, the stack is empty
+    // // à partir d'ici la stack n'est plus correcte :
+    // //    l'utilisateur croit avoir un élément à dépiler or il n'en a pas...
+    // //    on verra les exceptions qui avertissent l'utilisateur d'un problème
+    // delete_stack(stack);
+
     return 0;
 }

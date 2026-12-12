@@ -8,7 +8,6 @@ class IntStack
     friend void copine();
 
 private:
->>>>>>> 7cfa872 (code operator= complété)
     int size;
     int top;
     int *stack;

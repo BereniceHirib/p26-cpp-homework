@@ -120,6 +120,7 @@ les méthodes de BinarySearchTree sont juste là pour appeler "correctement" les
 
 struct Node
 {
+<<<<<<< Updated upstream
     // votre code là avec des attributs et des méthodes...
 
    int n;  // vr: mettre un nom  plus parlant genre value ?
@@ -144,13 +145,38 @@ struct Node
          // (*root).gauche = insertnode((*root).gauche,e);
          // vr: idem partout
          root->gauche = insertnode(root->gauche,e);
+=======
+   // votre code là avec des attributs et des méthodes...
+   int n;
+   Node *gauche;
+   Node *droite;
+
+   Node(int e)
+   {
+      n = e;
+      gauche = nullptr;
+      droite = nullptr;
+   }
+
+   static Node *insertnode(Node *root, int e)
+   {
+      if (root == nullptr)
+      {
+         return new Node(e);
       }
-      else if ((*root).n<e){
-         (*root).droite = insertnode((*root).droite,e);
+      else if ((*root).n > e)
+      {
+         (*root).gauche = insertnode((*root).gauche, e);
+>>>>>>> Stashed changes
+      }
+      else if ((*root).n < e)
+      {
+         (*root).droite = insertnode((*root).droite, e);
       }
       return root;
    }
 
+<<<<<<< Updated upstream
    // vr: pourquoi static ?
    static void parc_prof(Node* root){
       if (root==nullptr){
@@ -164,67 +190,109 @@ struct Node
    // vr: pourquoi static ?
    static bool recherche(Node* root,int e){
       if (root==nullptr){
-         return false;
+=======
+   static void parc_prof(Node *root)
+   {
+      if (root == nullptr)
+      {
+         return;
       }
-      else if ((*root).n==e){
-         return true;
-      }
-      else if ((*root).n>e){
-         return recherche((*root).gauche,e);
-      }
-      return recherche((*root).droite,e);
+      parc_prof((*root).gauche);
+      std::cout << (*root).n << "";
+      parc_prof((*root).droite);
    }
 
+   static bool recherche(Node *root, int e)
+   {
+      if (root == nullptr)
+      {
+>>>>>>> Stashed changes
+         return false;
+      }
+      else if ((*root).n == e)
+      {
+         return true;
+      }
+      else if ((*root).n > e)
+      {
+         return recherche((*root).gauche, e);
+      }
+      return recherche((*root).droite, e);
+   }
+
+<<<<<<< Updated upstream
    // vr: pourquoi static ?
    static void affiche(Node* root, int prof){
       if (root==nullptr){
+=======
+   static void affiche(Node *root, int prof)
+   {
+      if (root == nullptr)
+      {
+>>>>>>> Stashed changes
          return;
       }
-      affiche((*root).droite, prof+1) ;
-      for (int i=0 ; i<prof ; i++){
+      affiche((*root).droite, prof + 1);
+      for (int i = 0; i < prof; i++)
+      {
          std::cout << "    ";
       }
-      std::cout << (*root).n << std::endl ;
-      affiche((*root).gauche, prof+1) ;
+      std::cout << (*root).n << std::endl;
+      affiche((*root).gauche, prof + 1);
    }
 
+<<<<<<< Updated upstream
    // vr: pourquoi static ?
    static void liberer(Node* root) {
       if (root == nullptr) return;    
       liberer((*root).gauche);          
       liberer((*root).droite);         
       delete root;                     
+=======
+   static void liberer(Node *root)
+   {
+      if (root == nullptr)
+         return;
+      liberer((*root).gauche);
+      liberer((*root).droite);
+      delete root;
+>>>>>>> Stashed changes
    }
-
 };
 
 struct BinaryTree
 {
-   Node* root ;
+   Node *root;
    // votre code là
    // je vous laisse implémenter les méthodes genre constructeur...
-   BinaryTree(){
-      root = nullptr ;
+   BinaryTree()
+   {
+      root = nullptr;
    }
 
    // méthodes spécifiques à implémenter
-   void insert(int e) {
-      root = Node :: insertnode(root,e);
+   void insert(int e)
+   {
+      root = Node::insertnode(root, e);
    }
-   void depth_infix() {
-      Node :: parc_prof(root);
+   void depth_infix()
+   {
+      Node::parc_prof(root);
    }
-   bool search(int v) { 
-      return Node :: recherche(root,v); 
+   bool search(int v)
+   {
+      return Node::recherche(root, v);
    }
 
    // ah celle là est plus difficile...
-   void print() {
-      Node :: affiche(root,0);
+   void print()
+   {
+      Node::affiche(root, 0);
    }
 
-   ~ BinaryTree(){
-      Node :: liberer(root) ;
+   ~BinaryTree()
+   {
+      Node::liberer(root);
    }
 };
 
@@ -243,7 +311,7 @@ int main()
              << "5 est-il dans l'arbre ? " << b.search(5) << std::endl;
 
    b.depth_infix();
-   std::cout << std::endl ;
+   std::cout << std::endl;
    b.print();
    return 0;
 }
@@ -353,5 +421,5 @@ INDICES C++:
 2) pensez : je fais un appel récursif sur le sous-arbre (gauche ou droit)
    ma récursion terminera donc un jour
 3) pensez : où vais-je l'allouer si je veux qu'il existe en sortant de la fonction ?
-   mais alors vous allez devoir supprimer les noeuds à la fin de la vie de l'arbre 
+   mais alors vous allez devoir supprimer les noeuds à la fin de la vie de l'arbre
 */
