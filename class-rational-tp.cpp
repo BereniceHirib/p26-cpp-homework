@@ -1,3 +1,5 @@
+// vr: c'est très bien ce que tu fais
+//     fais /= et / sans demander à une IA
 /*
 EXERCICE : la classe Rational (nombres rationnels)
 
@@ -109,30 +111,36 @@ private:
 
 public:
     static int gcd(int a, int b) {
-        a=abs(a);
+        a=abs(a); // vr: très bien
         b=abs(b);
         while (b!=0){
             int r = a%b ;
             a=b;
             b=r;
             }
-        return a;
+        return a; // vr: parfait
         }
      // à implémenter soit là soit en dehors de la class
 
-    Rational(int n = 0, int d = 1) {
-        num=n;
-        den=d;
+    Rational(int n = 0, int d = 1)
+    // vr: utilise l'initialisation des attributs des classes
+    //     c'est exactement fait pour cela
+       : num(n), den(d)
+    {
+        // num=n; // vr: plus besoin de ces deux affectations
+        // den=d;
         normalize();
     } // à implémenter soit là soit en dehors de la class
     
 private :
-    void normalize(){
+    void normalize(){ // vr: très bien
         if (den==0){
             throw std::invalid_argument("denominator is nul");
         }
         if (num==0){
             den=1;
+            return; // vr: là tu peux arrêter la fonction
+                    //     num et den sont proprement initialisés
         }
         if (den<0){
             num=-num;
@@ -157,8 +165,9 @@ public :
 };
 
 inline Rational operator+ (const Rational& r, const Rational& t) {
-        Rational S=r;
-        S+=t;
+        Rational S=r; //  vr: parfait tu utilises le constructeur de copy
+                      //      qui est celui de c++ (pas besoin de le re-coder celui de c++ est parfait)
+        S+=t;  // vr: très bien l'utilisation du +=
         return S;
 }
 // dans test-rational.cpp
