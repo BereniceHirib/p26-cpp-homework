@@ -22,7 +22,7 @@ struct Couple{
 
 struct Dict{
     int size;
-    Couple*tab;
+    Couple**tab;
 
     Dict(int n):size(n), tab(new Couple[size]){}
 
