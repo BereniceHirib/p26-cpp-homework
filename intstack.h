@@ -24,8 +24,8 @@ public:
         if (this!=&rs)
         {
             delete[] stack ;
-            top=top.rs;
-            size=size.rs;
+            top=rs.top;
+            size=rs.size;
             stack = new int[rs.size];
             for (int i = 0; i < top; ++i)
         {
