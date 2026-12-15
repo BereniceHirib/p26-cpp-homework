@@ -120,7 +120,6 @@ les méthodes de BinarySearchTree sont juste là pour appeler "correctement" les
 
 struct Node
 {
-<<<<<<< Updated upstream
     // votre code là avec des attributs et des méthodes...
 
    int n;  // vr: mettre un nom  plus parlant genre value ?
@@ -145,29 +144,6 @@ struct Node
          // (*root).gauche = insertnode((*root).gauche,e);
          // vr: idem partout
          root->gauche = insertnode(root->gauche,e);
-=======
-   // votre code là avec des attributs et des méthodes...
-   int n;
-   Node *gauche;
-   Node *droite;
-
-   Node(int e)
-   {
-      n = e;
-      gauche = nullptr;
-      droite = nullptr;
-   }
-
-   static Node *insertnode(Node *root, int e)
-   {
-      if (root == nullptr)
-      {
-         return new Node(e);
-      }
-      else if ((*root).n > e)
-      {
-         (*root).gauche = insertnode((*root).gauche, e);
->>>>>>> Stashed changes
       }
       else if ((*root).n < e)
       {
@@ -176,7 +152,6 @@ struct Node
       return root;
    }
 
-<<<<<<< Updated upstream
    // vr: pourquoi static ?
    static void parc_prof(Node* root){
       if (root==nullptr){
@@ -190,23 +165,6 @@ struct Node
    // vr: pourquoi static ?
    static bool recherche(Node* root,int e){
       if (root==nullptr){
-=======
-   static void parc_prof(Node *root)
-   {
-      if (root == nullptr)
-      {
-         return;
-      }
-      parc_prof((*root).gauche);
-      std::cout << (*root).n << "";
-      parc_prof((*root).droite);
-   }
-
-   static bool recherche(Node *root, int e)
-   {
-      if (root == nullptr)
-      {
->>>>>>> Stashed changes
          return false;
       }
       else if ((*root).n == e)
@@ -220,16 +178,9 @@ struct Node
       return recherche((*root).droite, e);
    }
 
-<<<<<<< Updated upstream
    // vr: pourquoi static ?
    static void affiche(Node* root, int prof){
       if (root==nullptr){
-=======
-   static void affiche(Node *root, int prof)
-   {
-      if (root == nullptr)
-      {
->>>>>>> Stashed changes
          return;
       }
       affiche((*root).droite, prof + 1);
@@ -241,22 +192,12 @@ struct Node
       affiche((*root).gauche, prof + 1);
    }
 
-<<<<<<< Updated upstream
    // vr: pourquoi static ?
    static void liberer(Node* root) {
       if (root == nullptr) return;    
       liberer((*root).gauche);          
       liberer((*root).droite);         
       delete root;                     
-=======
-   static void liberer(Node *root)
-   {
-      if (root == nullptr)
-         return;
-      liberer((*root).gauche);
-      liberer((*root).droite);
-      delete root;
->>>>>>> Stashed changes
    }
 };
 
