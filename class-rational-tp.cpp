@@ -162,12 +162,26 @@ public :
         den=den*p.den;
         normalize();
     }
+    void operator/= (const Rational &p){
+        if (p.num==0){
+            throw std::invalid_argument("le dénominateur est nul !");
+        }
+        num=(num*p.den);
+        den=den*p.num;
+        normalize();
+    }
 };
 
 inline Rational operator+ (const Rational& r, const Rational& t) {
         Rational S=r; //  vr: parfait tu utilises le constructeur de copy
                       //      qui est celui de c++ (pas besoin de le re-coder celui de c++ est parfait)
         S+=t;  // vr: très bien l'utilisation du +=
+        return S;
+}
+
+inline Rational operator/ (const Rational& r, const Rational& t) {
+        Rational S=r; 
+        S/=t; 
         return S;
 }
 // dans test-rational.cpp
@@ -187,7 +201,7 @@ int main()
 
     q += g;
     q.print();
-    Rational s = r + t;
+    Rational s = q / t;
     s.print();
 
     // if (r == q) // si operator== est implémenté
