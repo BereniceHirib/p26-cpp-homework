@@ -39,7 +39,9 @@ struct Dict
         // vr: il faut que toutes les cases du tableau soient à nullptr donc tab(new Couple *[size]{}
         //     le {} est la liste d'initialisation, elle et mise à vide : donc c++ met tout au zéro du type ici nullptr
     } // vr: je mets une valeur par défaut pour la taille
-
+    ~Dict(){
+        delete []tab;
+    }
     // vr: je te laisse faire le destructeur !!!
 
     void add(const char *word, const int n)
@@ -99,6 +101,35 @@ struct Dict
         // std::cerr << "le mot n'est pas dans le dictionnaire" << std::endl; // vr: on déclenche une exception
         // si elle n'est pas rattrapée le prog s'arrête en abort
         throw std::runtime_error(std::string(word) + " : not in Dict");
+    }
+
+    bool is_in(const char *word)
+    {
+        // int S = hash(word); // vr: hash est définie dans Couple::
+        int S = Couple::hash(word);
+        if (tab[S] != nullptr)
+        {
+            // Couple C = tab[S]; // vr: c'est un pointeur pas un objet
+            Couple *C = tab[S];
+            while (C->next != nullptr)
+            {
+                // if (C->key==word
+                if (strcmp(C->key, word) == 0)
+                { // vr: attention c'est un tableau de char
+                  // il faut appeler une fonction dédiée strcmp (rend 0 si les 2 strings sont égales)
+                  // sinon tu fais l'égalité de deux pointeurs !!
+                    return true;
+                }
+                C = C->next;
+            }
+            if (strcmp(C->key, word) == 0) // vr: les deux clés sont égales
+                                           // vr: quoi que j'ai pu dire, il faut vérifier que les clés sont les mêmes !!!
+                return true;
+            // vr: on est là si aucune cĺé n'est égale, on lancera donc l'erreur
+        }
+        // std::cerr << "le mot n'est pas dans le dictionnaire" << std::endl; // vr: on déclenche une exception
+        // si elle n'est pas rattrapée le prog s'arrête en abort
+        return false;
     }
 
     // vr: pour debugger...
